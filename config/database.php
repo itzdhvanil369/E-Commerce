@@ -6,10 +6,10 @@
  * Change the constants below if your MySQL setup differs.
  */
 
-define('DB_HOST',    'localhost');
-define('DB_NAME',    'vaultmarket');
-define('DB_USER',    'root');
-define('DB_PASS',    '');          // XAMPP default is an empty password
+define('DB_HOST',    'sql301.infinityfree.com');
+define('DB_NAME',    'if0_43658806_vaultmarket');
+define('DB_USER',    'roif0_43658806');
+define('DB_PASS',    '2ZzXb54GGqi');          // XAMPP default is an empty password
 define('DB_CHARSET', 'utf8mb4');
 
 try {
