@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Project Report - E-Commerce Platform E-Commerce Web Application</title>
+<style>
+  @page {
+    size: A4;
+    margin: 1in;
+  }
+  body {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 12pt;
+    line-height: 1.6;
+    color: #000000;
+    background: #ffffff;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px 30px;
+    text-align: justify;
+  }
+  h1, h2, h3, h4 {
+    font-family: "Times New Roman", Times, serif;
+    color: #000000;
+    page-break-after: avoid;
+  }
+  h1 {
+    font-size: 18pt;
+    text-transform: uppercase;
+    color: #1e3a8a;
+    background: #f3f6fb;
+    border-left: 5px solid #1e3a8a;
+    border-bottom: 2px solid #1e3a8a;
+    padding: 8px 12px;
+    margin-top: 0;
+  }
+  h2 { font-size: 14pt; color: #1e3a8a; margin-top: 22px; margin-bottom: 8px; border-bottom: 1px solid #d1d5db; padding-bottom: 3px; }
+  h3 { font-size: 12pt; font-weight: bold; margin-top: 16px; margin-bottom: 6px; }
+  p { margin: 0 0 12px 0; }
+  ul, ol { margin: 0 0 14px 24px; }
+  li { margin-bottom: 6px; }
+  .page-break {
+    page-break-before: always;
+    margin-top: 36px;
+  }
+  .cover-page {
+    text-align: center;
+    padding: 70px 36px;
+    border: 4px double #1e3a8a;
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  }
+  .cover-title {
+    font-size: 23pt;
+    font-weight: bold;
+    color: #1e3a8a;
+    letter-spacing: 0.8px;
+    margin: 18px 0 14px;
+    text-transform: uppercase;
+  }
+  .cover-sub {
+    font-size: 13.5pt;
+    font-style: italic;
+    color: #374151;
+    margin-bottom: 44px;
+  }
+  .cover-meta {
+    font-size: 12pt;
+    line-height: 2;
+    margin-top: 44px;
+    padding-top: 20px;
+    border-top: 1px solid #cbd5e1;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0 22px 0;
+    font-size: 11pt;
+  }
+  th, td {
+    border: 1px solid #cbd5e1;
+    padding: 7px 9px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background-color: #1e3a8a;
+    color: #ffffff;
+    font-weight: bold;
+  }
+  tr:nth-child(even) td {
+    background-color: #f8fafc;
+  }
+  .toc-table th {
+    background-color: transparent;
+    color: #1e3a8a;
+    border-bottom: 2px solid #1e3a8a;
+  }
+  .toc-table tr:nth-child(even) td {
+    background-color: transparent;
+  }
+  .toc-table td, .toc-table th {
+    border-left: none;
+    border-right: none;
+    border-top: none;
+    border-bottom: 1px dotted #94a3b8;
+    padding: 6px 4px;
+  }
+  .toc-section { font-weight: bold; }
+  .toc-sub { padding-left: 24px !important; }
+  .diagram-box {
+    border: 1.5px solid #1e3a8a;
+    border-radius: 6px;
+    padding: 16px;
+    margin: 18px 0;
+    text-align: center;
+    background: #ffffff;
+    box-shadow: 0 2px 8px rgba(30,58,138,.06);
+  }
+  .caption {
+    font-size: 11pt;
+    font-style: italic;
+    text-align: center;
+    margin-top: 8px;
+  }
+  @media print {
+    body { max-width: none; padding: 0; }
+    .no-print { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="no-print" style="background:#f3f4f6;border:1px solid #d1d5db;padding:12px 16px;margin-bottom:24px;border-radius:8px;font-family:system-ui,sans-serif;font-size:13px;">
+  <strong>Print / Word Export Tip:</strong> Press <strong>Ctrl + P</strong> (Save as PDF) or open this file directly in <strong>Microsoft Word</strong> to save as <code>.docx</code>. Formatted in <strong>Times New Roman, 12pt</strong>.
+</div>
+
+<!-- ==================== COVER PAGE ==================== -->
+<div class="cover-page">
+  <p style="font-size:14pt;font-weight:bold;">A PROJECT REPORT</p>
+  <p>ON</p>
+  <div class="cover-title">E-Commerce Platform: Curated Collectibles &amp; Vintage Goods E-Commerce Web Application</div>
+  <div class="cover-sub">Full-Stack Web Platform Built with Core PHP 8, MySQL (PDO), HTML5, CSS3 &amp; Vanilla JavaScript</div>
+
+  <p style="margin-top:40px;">Submitted in partial fulfillment of the requirements for the degree / academic project submission</p>
+
+  <div class="cover-meta">
+    <p><strong>Technology Stack:</strong> Core PHP 8.2 Â· MySQL / MariaDB Â· HTML5 Â· CSS3 Â· Vanilla ES6+ JS Â· Stripe API</p>
+    <p><strong>Server Environment:</strong> XAMPP (Apache 2.4 &amp; MySQL) / Navicat</p>
+    <p><strong>Academic Year:</strong> 2026 â€“ 2027</p>
+  </div>
+</div>
+
+<!-- ==================== ABSTRACT ==================== -->
+<div class="page-break">
+  <h1>Abstract</h1>
+  <p>
+    The rapid expansion of digital commerce has transformed how specialty and collectible goods are discovered, authenticated, and traded. Unlike standard retail commodities, collectibles such as vintage mechanical watches, graded numismatic coins, classic rangefinder cameras, and rare trading cards require structured catalog organization, transparent inventory tracking, reliable checkout calculation, and secure order fulfillment. Traditional informal marketplacesâ€”such as social media groups, classifieds, and manual spreadsheet-driven shopsâ€”lack centralized cart management, automated stock control, promotional discount validation, and integrated online payment processing.
+  </p>
+  <p>
+    <strong>E-Commerce Platform</strong> is a full-stack, database-driven e-commerce web application engineered using <strong>Core PHP 8</strong>, <strong>MySQL (PDO)</strong>, <strong>HTML5</strong>, <strong>CSS3</strong>, and <strong>Vanilla JavaScript</strong>, designed for local deployment on <strong>XAMPP (Apache + MySQL)</strong> and database administration via <strong>Navicat</strong> or <strong>phpMyAdmin</strong>. The platform delivers a clean, responsive storefront featuring live keyword search, category and price filtering, a persistent slide-out shopping cart drawer (with guest-to-authenticated user cart merging), a Dark/Light UI theme toggle, promo code discount validation, dual payment workflows supporting both <strong>Stripe Checkout (Card)</strong> and <strong>Cash on Delivery (COD)</strong>, customer order tracking, and a dedicated <strong>Administrator Dashboard</strong> for managing products, categories, orders, promo codes, Stripe API configuration, and user roles.
+  </p>
+  <p>
+    Security and data integrity form the foundation of the architecture. All database interactions use native PDO prepared statements to prevent SQL injection; passwords are hashed using BCrypt (<code>password_hash()</code> / <code>password_verify()</code>); all state-changing forms and AJAX endpoints enforce CSRF token verification; rendered outputs are escaped against Cross-Site Scripting (XSS); and order creation executes within atomic database transactions to guarantee accurate stock deduction. This report presents the complete system analysis, project planning, requirement specification, UML Use Case design, relational Data Dictionary, future enhancements, and conclusions for E-Commerce Platform.
+  </p>
+</div>
+
+<!-- ==================== TABLE OF CONTENTS ==================== -->
+<div class="page-break">
+  <h1>Table of Contents</h1>
+  <table class="toc-table">
+    <thead>
+      <tr><th>Section</th><th>Title</th><th style="text-align:right;">Page</th></tr>
+    </thead>
+    <tbody>
+      <tr><td class="toc-section"></td><td class="toc-section">Abstract</td><td style="text-align:right;">2</td></tr>
+      <tr><td class="toc-section">1.</td><td class="toc-section">Introduction</td><td style="text-align:right;">4</td></tr>
+      <tr><td class="toc-sub">1.1</td><td>Existing System</td><td style="text-align:right;">4</td></tr>
+      <tr><td class="toc-sub">1.2</td><td>Need for the New System</td><td style="text-align:right;">5</td></tr>
+      <tr><td class="toc-sub">1.3</td><td>Objective of the New System</td><td style="text-align:right;">6</td></tr>
+      <tr><td class="toc-sub">1.4</td><td>Problem Definition</td><td style="text-align:right;">7</td></tr>
+      <tr><td class="toc-sub">1.5</td><td>Core Components</td><td style="text-align:right;">8</td></tr>
+      <tr><td class="toc-sub">1.6</td><td>Scope of Project</td><td style="text-align:right;">9</td></tr>
+      <tr><td class="toc-sub">1.7</td><td>Assumptions and Constraints</td><td style="text-align:right;">10</td></tr>
+      <tr><td class="toc-sub">1.8</td><td>Advantages and Limitations</td><td style="text-align:right;">11</td></tr>
+      <tr><td class="toc-section">2.</td><td class="toc-section">Project Planning</td><td style="text-align:right;">12</td></tr>
+      <tr><td class="toc-sub">2.1</td><td>Team Details and Roles</td><td style="text-align:right;">12</td></tr>
+      <tr><td class="toc-section">3.</td><td class="toc-section">Requirement Determination &amp; Analysis</td><td style="text-align:right;">14</td></tr>
+      <tr><td class="toc-sub">3.1</td><td>Requirement Determination</td><td style="text-align:right;">14</td></tr>
+      <tr><td class="toc-sub">3.2</td><td>Targeted Users</td><td style="text-align:right;">16</td></tr>
+      <tr><td class="toc-section">4.</td><td class="toc-section">System Design</td><td style="text-align:right;">17</td></tr>
+      <tr><td class="toc-sub">4.1</td><td>Use Case Diagram</td><td style="text-align:right;">17</td></tr>
+      <tr><td class="toc-sub">4.2</td><td>Data Dictionary</td><td style="text-align:right;">19</td></tr>
+      <tr><td class="toc-section">5.</td><td class="toc-section">Proposed Enhancements</td><td style="text-align:right;">25</td></tr>
+      <tr><td class="toc-section">6.</td><td class="toc-section">Conclusion</td><td style="text-align:right;">26</td></tr>
+      <tr><td class="toc-section">7.</td><td class="toc-section">Bibliography</td><td style="text-align:right;">27</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ==================== CHAPTER 1: INTRODUCTION ==================== -->
+<div class="page-break">
+  <h1>1. Introduction</h1>
+  <p>
+    E-commerce has become the primary channel for specialty retail, enabling niche stores to reach collectors globally without geographical barriers. <strong>E-Commerce Platform</strong> is a specialized e-commerce web application built for trading curated collectibles and vintage goodsâ€”such as vintage watches, rare coins, classic cameras, and graded trading cards. Built with Core PHP 8 and MySQL, it combines a responsive customer storefront with a structured administrative backend.
+  </p>
+
+  <h2>1.1 Existing System</h2>
+  <p>
+    In many small-to-medium collectibles businesses and academic baseline setups, inventory and sales are still managed through fragmented or manual workflows:
+  </p>
+  <ul>
+    <li><strong>Manual Catalogs &amp; Social Listings:</strong> Dealers post items on social media feeds, messaging apps, or static web pages without live stock synchronization. Two buyers may attempt to purchase the same rare item simultaneously.</li>
+    <li><strong>Spreadsheet-Based Order Tracking:</strong> Customer addresses, order totals, and delivery statuses are recorded manually in spreadsheets, increasing the risk of transcription errors, lost orders, and delayed updates.</li>
+    <li><strong>Lack of Automated Checkout &amp; Discounts:</strong> Buyers must contact sellers directly to confirm prices, negotiate or apply promotional codes manually, and transfer funds without standardized order receipts.</li>
+    <li><strong>No Unified Admin Control:</strong> Updating product prices, disabling expired promo codes, or tracking total revenue requires manual file edits or direct database queries rather than an intuitive dashboard.</li>
+  </ul>
+
+  <h2>1.2 Need for the New System</h2>
+  <p>
+    To overcome the inefficiencies of manual and fragmented selling, a centralized, database-backed web application is essential. The new system addresses these gaps by providing:
+  </p>
+  <ul>
+    <li><strong>Real-Time Inventory Control:</strong> Stock levels are stored in MySQL and decremented atomically inside transactions when orders are placed, preventing overselling of limited-quantity collectibles.</li>
+    <li><strong>Seamless Cart &amp; Checkout Experience:</strong> Visitors can browse, search, add items to a persistent slide-out cart even before logging in, and have their guest cart automatically merged upon authentication.</li>
+    <li><strong>Automated Promo &amp; Payment Processing:</strong> Promo codes are validated server-side for percentage or fixed discounts, and buyers can pay via <strong>Stripe Checkout (Card)</strong> or <strong>Cash on Delivery (COD)</strong>.</li>
+    <li><strong>Role-Based Administration:</strong> Administrators gain a single control panel to manage products, categories, orders, promo codes, Stripe configuration, and user accounts securely.</li>
+  </ul>
+</div>
+
+<div class="page-break">
+  <h2>1.3 Objective of the New System</h2>
+  <p>
+    The primary objective of E-Commerce Platform is to deliver a reliable, secure, and user-friendly online collectibles marketplace using standard open-source web technologies. Specific objectives include:
+  </p>
+  <ol>
+    <li><strong>Centralized Digital Storefront:</strong> Present curated collectible categories and products with clean typography, responsive grids, live search autocomplete, and Dark/Light mode support.</li>
+    <li><strong>Secure Authentication &amp; Session Management:</strong> Implement BCrypt password hashing, session ID regeneration on login, and strict server-side role checks separating customers (<code>user</code>) from administrators (<code>admin</code>).</li>
+    <li><strong>Persistent Shopping Cart:</strong> Support both guest session carts and logged-in database carts (<code>cart_items</code>), merging them seamlessly when a user signs in.</li>
+    <li><strong>Accurate Order &amp; Payment Lifecycle:</strong> Record itemized order snapshots (<code>orders</code> and <code>order_items</code>), support promo code discounts, and integrate Stripe Checkout alongside Cash on Delivery.</li>
+    <li><strong>Comprehensive Admin Management:</strong> Provide an intuitive admin interface for full CRUD operations on products, categories, orders, promo codes, and users.</li>
+    <li><strong>Zero-Framework Maintainability:</strong> Architect the codebase in clean, modular Core PHP without heavy external runtime dependencies, ensuring easy deployment on XAMPP, Laragon, or any standard LAMP/WAMP stack.</li>
+  </ol>
+
+  <h2>1.4 Problem Definition</h2>
+  <p>
+    Specialty collectible dealers face a dual challenge: generic e-commerce templates often rely on bloated frameworks or lack clean server-side validation, while manual selling channels cannot enforce stock consistency, automated promo discounts, or secure online card payments. Specifically, the system must solve the following problems:
+  </p>
+  <ul>
+    <li><strong>Concurrency &amp; Stock Integrity:</strong> Ensuring that scarce collectibles (often with stock of 1â€“5 units) cannot be oversold during concurrent checkouts.</li>
+    <li><strong>Server-Side Price &amp; Discount Integrity:</strong> Preventing client-side tampering by recalculating subtotals, promo code discounts, and final totals exclusively on the PHP server before creating an order or Stripe session.</li>
+    <li><strong>Security Vulnerabilities:</strong> Protecting user credentials, session cookies, and admin endpoints against SQL Injection, Cross-Site Scripting (XSS), Cross-Site Request Forgery (CSRF), and unauthorized privilege escalation.</li>
+  </ul>
+</div>
+
+<div class="page-break">
+  <h2>1.5 Core Components</h2>
+  <p>
+    The E-Commerce Platform application is organized into six cohesive functional components:
+  </p>
+  <table>
+    <thead>
+      <tr><th>Component</th><th>Key Files</th><th>Responsibilities</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1. Configuration &amp; Database Layer</strong></td>
+        <td><code>config/config.php</code><br><code>config/database.php</code></td>
+        <td>Hardened PHP session initialization, exception handling, security headers, upload constants, and native PDO MySQL connection.</td>
+      </tr>
+      <tr>
+        <td><strong>2. Storefront &amp; Catalog</strong></td>
+        <td><code>index.php</code>, <code>products.php</code><br><code>product.php</code>, <code>api/search.php</code></td>
+        <td>Hero banner, category showcase, popular products, multi-facet filtering (category, keyword, price sort), and live AJAX search overlay.</td>
+      </tr>
+      <tr>
+        <td><strong>3. Authentication &amp; Profile</strong></td>
+        <td><code>auth/login.php</code>, <code>auth/register.php</code><br><code>auth/logout.php</code>, <code>profile.php</code></td>
+        <td>User registration, BCrypt login, guest-cart merge, profile updates, and JSON-stored saved shipping addresses.</td>
+      </tr>
+      <tr>
+        <td><strong>4. Cart &amp; Promo Engine</strong></td>
+        <td><code>cart.php</code>, <code>api/cart.php</code><br><code>api/promo.php</code></td>
+        <td>Slide-out AJAX cart drawer, quantity updates, stock validation, and server-side percentage/fixed promo code calculation.</td>
+      </tr>
+      <tr>
+        <td><strong>5. Checkout &amp; Payments</strong></td>
+        <td><code>checkout.php</code><br><code>order-success.php</code>, <code>order-cancel.php</code></td>
+        <td>Address selection/creation, atomic order creation, Stripe Checkout REST API integration, and Cash on Delivery (COD) confirmation.</td>
+      </tr>
+      <tr>
+        <td><strong>6. Admin Control Panel</strong></td>
+        <td><code>admin/dashboard.php</code>, <code>products.php</code><br><code>categories.php</code>, <code>orders.php</code><br><code>promo-codes.php</code>, <code>users.php</code></td>
+        <td>Revenue/order analytics, product CRUD + image upload, category CRUD, order/payment status updates, promo &amp; Stripe key management, and user role control.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>1.6 Scope of Project</h2>
+  <p>
+    The scope of E-Commerce Platform encompasses the complete end-to-end online retail lifecycle for a single curated collectibles store:
+  </p>
+  <ul>
+    <li><strong>In Scope:</strong> Public storefront browsing, live search, user registration/login, persistent shopping cart, saved delivery addresses, promo code discounts, Stripe Checkout &amp; COD payments, customer order history, Dark/Light UI theme, and full Admin management of catalog, orders, promos, and users.</li>
+    <li><strong>Out of Scope:</strong> Multi-vendor seller payouts, third-party courier live GPS webhooks, native mobile apps (iOS/Android), and automated tax filing integrations.</li>
+  </ul>
+</div>
+
+<div class="page-break">
+  <h2>1.7 Assumptions and Constraints</h2>
+  <h3>Assumptions</h3>
+  <ul>
+    <li>The host environment runs PHP 8.0 or higher with <code>pdo_mysql</code> and <code>curl</code> extensions enabled, alongside MySQL 5.7+ / MariaDB 10.4+.</li>
+    <li>Users access the application through modern web browsers supporting HTML5, CSS Custom Properties, and ES6 JavaScript (<code>fetch</code> API and <code>localStorage</code>).</li>
+    <li>Administrators configure valid Stripe Test or Live API keys in the Admin panel if live card redirection is desired; otherwise, the system operates in instant card demo mode.</li>
+  </ul>
+  <h3>Constraints</h3>
+  <ul>
+    <li><strong>Zero External Framework Constraint:</strong> The backend must use Core PHP without Laravel/Symfony, and the frontend must use Vanilla CSS and JavaScript without React/Bootstrap/jQuery.</li>
+    <li><strong>Upload Limits:</strong> Product images are restricted to safe MIME types (JPEG, PNG, WebP, GIF) and stored in the local <code>uploads/</code> directory.</li>
+    <li><strong>Currency:</strong> All product pricing and Stripe Checkout payloads are standardized in Indian Rupees (INR / â‚¹).</li>
+  </ul>
+
+  <h2>1.8 Advantages and Limitations</h2>
+  <h3>Advantages</h3>
+  <ul>
+    <li><strong>Lightweight &amp; Fast:</strong> Zero framework overhead results in rapid page rendering and simple deployment on XAMPP or shared PHP hosting.</li>
+    <li><strong>Strong Security Posture:</strong> Native PDO prepared statements, CSRF tokens on all POST/AJAX mutations, BCrypt password hashing, and XSS output escaping.</li>
+    <li><strong>Modern User Experience:</strong> Slide-out cart drawer, live search modal, toast notifications, and persistent Dark/Light theme switching.</li>
+    <li><strong>Flexible Payment &amp; Discount Logic:</strong> Supports both online card payments (Stripe) and Cash on Delivery, plus configurable promo codes.</li>
+  </ul>
+  <h3>Limitations</h3>
+  <ul>
+    <li><strong>Single-Store Model:</strong> Designed for one store/admin team managing inventory rather than independent third-party seller storefronts.</li>
+    <li><strong>No Automated Email Server by Default:</strong> Order confirmations are displayed immediately on-screen and recorded in the database without requiring local SMTP configuration.</li>
+    <li><strong>Synchronous Page Navigation:</strong> Standard navigation reloads full PHP pages rather than using client-side SPA routing.</li>
+  </ul>
+</div>
+
+<!-- ==================== CHAPTER 2: PROJECT PLANNING ==================== -->
+<div class="page-break">
+  <h1>2. Project Planning</h1>
+  <p>
+    Effective project planning ensures that database design, backend business logic, frontend styling, and security testing progress in a structured sequence. E-Commerce Platform was developed using an iterative, phase-based SDLC model: Requirement Analysis â†’ Relational Database Design â†’ Core Backend &amp; API Implementation â†’ Storefront &amp; Checkout UI â†’ Admin Dashboard â†’ Security &amp; Integration Review.
+  </p>
+
+  <h2>2.1 Team Details and Roles</h2>
+  <p>
+    The project responsibilities are divided across standard full-stack engineering roles to ensure clear ownership of every module:
+  </p>
+  <table>
+    <thead>
+      <tr><th>Role</th><th>Primary Responsibilities</th><th>Deliverables Owned</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Project Lead &amp; System Architect</strong></td>
+        <td>Requirement gathering, system architecture, folder structure, and integration oversight.</td>
+        <td>System Architecture, Use Case Diagram, <code>config/config.php</code>, Project Report.</td>
+      </tr>
+      <tr>
+        <td><strong>Database Designer</strong></td>
+        <td>Relational schema normalization, foreign key constraints, indexing, and seed datasets.</td>
+        <td><code>database/vaultmarket.sql</code>, <code>setup.php</code>, Data Dictionary.</td>
+      </tr>
+      <tr>
+        <td><strong>Backend PHP Developer</strong></td>
+        <td>Authentication, PDO queries, cart merge logic, promo validation, order transactions, and Stripe REST API integration.</td>
+        <td><code>includes/functions.php</code>, <code>api/*.php</code>, <code>checkout.php</code>, <code>admin/*.php</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>Frontend UI/UX Developer</strong></td>
+        <td>Responsive layout, Dark/Light mode CSS variables, cart drawer, live search modal, and toast notifications.</td>
+        <td><code>assets/css/style.css</code>, <code>assets/js/main.js</code>, <code>includes/header.php</code>, <code>includes/footer.php</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>QA &amp; Security Analyst</strong></td>
+        <td>CSRF/XSS/SQLi auditing, edge-case validation, stock concurrency checks, and documentation verification.</td>
+        <td>Static code audit, test scenarios, and deployment guide (<code>README.md</code>).</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Project Schedule &amp; Milestones</h3>
+  <table>
+    <thead>
+      <tr><th>Phase</th><th>Activity</th><th>Status</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Phase 1</td><td>Requirement Analysis &amp; Architecture Planning</td><td>Completed</td></tr>
+      <tr><td>Phase 2</td><td>MySQL Schema Design &amp; Seed Data Creation</td><td>Completed</td></tr>
+      <tr><td>Phase 3</td><td>Core PHP Helpers, Auth &amp; JSON APIs</td><td>Completed</td></tr>
+      <tr><td>Phase 4</td><td>Storefront, Cart Drawer &amp; Stripe/COD Checkout</td><td>Completed</td></tr>
+      <tr><td>Phase 5</td><td>Admin Panel (Products, Categories, Orders, Promos, Users)</td><td>Completed</td></tr>
+      <tr><td>Phase 6</td><td>Dark/Light Mode, Static Security Audit &amp; Documentation</td><td>Completed</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ==================== CHAPTER 3: REQUIREMENT DETERMINATION & ANALYSIS ==================== -->
+<div class="page-break">
+  <h1>3. Requirement Determination &amp; Analysis</h1>
+  <p>
+    Requirement determination establishes the functional behaviors, operational constraints, and user expectations of the system prior to implementation. The requirements for E-Commerce Platform were derived by analyzing standard e-commerce workflows alongside the specific needs of collectible retail.
+  </p>
+
+  <h2>3.1 Requirement Determination</h2>
+
+  <h3>A. Functional Requirements</h3>
+  <ul>
+    <li><strong>FR-1 User Registration &amp; Authentication:</strong> Visitors must be able to register with First Name, Last Name, Email, and Password (minimum 6 characters), and log in securely using BCrypt verification.</li>
+    <li><strong>FR-2 Product Discovery &amp; Filtering:</strong> Users must be able to browse collectibles on the homepage, filter by category, search by keyword (including live AJAX autocomplete), and sort by newest, price ascending, or price descending.</li>
+    <li><strong>FR-3 Single Product Inspection:</strong> Each collectible must display its image, category, price, stock availability, rating, description, quantity selector, and related products.</li>
+    <li><strong>FR-4 Persistent Shopping Cart:</strong> Guests can add/remove items in a session cart; upon login, guest cart items must automatically merge into the persistent MySQL <code>cart_items</code> table.</li>
+    <li><strong>FR-5 Promo Code Discounts:</strong> Users must be able to apply or remove promo codes during checkout, with server-side validation for active status and percentage/fixed calculations.</li>
+    <li><strong>FR-6 Checkout &amp; Dual Payments:</strong> Authenticated users can select a saved shipping address or enter a new address (saved as JSON), and complete orders via <strong>Stripe Checkout (Card)</strong> or <strong>Cash on Delivery (COD)</strong>.</li>
+    <li><strong>FR-7 Order History &amp; Profile:</strong> Customers can view past orders, itemized totals, payment status, and order status, and update their profile name.</li>
+    <li><strong>FR-8 Admin Management:</strong> Administrators must be able to view revenue/order KPIs, add/update/delete products (with image upload), manage categories, update order and payment statuses, manage promo codes and Stripe keys, and update user roles.</li>
+  </ul>
+
+  <h3>B. Non-Functional Requirements</h3>
+  <ul>
+    <li><strong>Security:</strong> Native PDO prepared statements (<code>ATTR_EMULATE_PREPARES =&gt; false</code>), CSRF token checks on all POST/AJAX endpoints, <code>htmlspecialchars()</code> XSS escaping, <code>HttpOnly</code> + <code>SameSite=Lax</code> session cookies, and <code>session_regenerate_id(true)</code> on login.</li>
+    <li><strong>Reliability &amp; Atomicity:</strong> Order placement and stock deduction execute inside SQL database transactions (<code>beginTransaction()</code> / <code>commit()</code> / <code>rollBack()</code>) to prevent partial writes.</li>
+    <li><strong>Usability &amp; Accessibility:</strong> Responsive CSS Grid layouts for desktop, tablet, and mobile screens, plus a persistent Dark/Light mode toggle.</li>
+    <li><strong>Performance:</strong> Indexed foreign keys and lookup columns (<code>idx_products_category</code>, <code>idx_orders_user_created</code>, <code>uq_users_email</code>) for fast query execution.</li>
+  </ul>
+
+  <h3>C. Hardware &amp; Software Requirements</h3>
+  <table>
+    <thead>
+      <tr><th>Category</th><th>Minimum Specification</th><th>Recommended Specification</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Processor</strong></td><td>Dual-Core 2.0 GHz</td><td>Quad-Core 2.4 GHz+</td></tr>
+      <tr><td><strong>RAM</strong></td><td>4 GB</td><td>8 GB+</td></tr>
+      <tr><td><strong>Storage</strong></td><td>500 MB free disk space</td><td>2 GB+ SSD</td></tr>
+      <tr><td><strong>Web Server</strong></td><td>Apache 2.4 (XAMPP / Laragon / WAMP)</td><td>Apache 2.4 with <code>mod_rewrite</code> &amp; <code>mod_headers</code></td></tr>
+      <tr><td><strong>PHP Runtime</strong></td><td>PHP 8.0+ (<code>pdo_mysql</code>, <code>curl</code>)</td><td>PHP 8.2+</td></tr>
+      <tr><td><strong>Database</strong></td><td>MySQL 5.7+ / MariaDB 10.4+</td><td>MySQL 8.0+ / MariaDB 10.6+ (Navicat / phpMyAdmin)</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="page-break">
+  <h2>3.2 Targeted Users</h2>
+  <p>
+    E-Commerce Platform serves three distinct user categories, each with clearly defined permissions and interaction boundaries:
+  </p>
+  <table>
+    <thead>
+      <tr><th>User Type</th><th>Profile &amp; Goals</th><th>System Capabilities</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1. Guest Visitor</strong></td>
+        <td>Unauthenticated shoppers exploring the catalog before creating an account.</td>
+        <td>
+          <ul>
+            <li>Browse homepage banner, categories, and popular collectibles.</li>
+            <li>Use live search modal, category filters, and price sorting.</li>
+            <li>Add/remove items in the slide-out session cart drawer.</li>
+            <li>Toggle Dark/Light mode and register or sign in.</li>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <td><strong>2. Registered Customer (<code>user</code>)</strong></td>
+        <td>Authenticated collectors purchasing items and tracking deliveries.</td>
+        <td>
+          <ul>
+            <li>All Guest capabilities with automatic DB cart persistence.</li>
+            <li>Apply promo codes and save multiple shipping addresses.</li>
+            <li>Complete checkout via Stripe Card or Cash on Delivery.</li>
+            <li>View itemized order history and update profile details.</li>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <td><strong>3. Store Administrator (<code>admin</code>)</strong></td>
+        <td>Store owners and operators responsible for inventory, fulfillment, and promotions.</td>
+        <td>
+          <ul>
+            <li>View revenue, order count, product count, and customer KPIs.</li>
+            <li>Add, edit price/stock, upload images, and delete products.</li>
+            <li>Create/delete categories and promo codes.</li>
+            <li>Configure Stripe API keys, update order/payment statuses, and manage user roles.</li>
+          </ul>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ==================== CHAPTER 4: SYSTEM DESIGN ==================== -->
+<div class="page-break">
+  <h1>4. System Design</h1>
+  <p>
+    System design translates functional and non-functional requirements into concrete architectural blueprints. This chapter presents the behavioral interaction model through a UML Use Case Diagram and the physical database specification through a complete relational Data Dictionary.
+  </p>
+
+  <h2>4.1 Use Case Diagram</h2>
+  <p>
+    The Use Case Diagram below illustrates the interactions between the external actors (<strong>Guest</strong>, <strong>Customer</strong>, and <strong>Administrator</strong>) and the <strong>E-Commerce Platform E-Commerce System</strong> boundary. Customer inherits all browsing and cart capabilities from Guest, while Administrator manages catalog, order fulfillment, promotions, and user governance.
+  </p>
+
+  <div class="diagram-box">
+    <svg viewBox="0 0 760 540" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family:'Times New Roman',serif;">
+      <!-- System Boundary -->
+      <rect x="160" y="18" width="440" height="504" rx="10" fill="#fafafa" stroke="#000" stroke-width="2"/>
+      <text x="380" y="42" text-anchor="middle" font-size="14" font-weight="bold">E-Commerce Platform E-Commerce System</text>
+
+      <!-- Guest Actor (Left Top) -->
+      <circle cx="70" cy="115" r="16" fill="none" stroke="#000" stroke-width="2"/>
+      <line x1="70" y1="131" x2="70" y2="172" stroke="#000" stroke-width="2"/>
+      <line x1="45" y1="145" x2="95" y2="145" stroke="#000" stroke-width="2"/>
+      <line x1="70" y1="172" x2="50" y2="202" stroke="#000" stroke-width="2"/>
+      <line x1="70" y1="172" x2="90" y2="202" stroke="#000" stroke-width="2"/>
+      <text x="70" y="220" text-anchor="middle" font-size="13" font-weight="bold">Guest</text>
+
+      <!-- Customer Actor (Left Bottom) -->
+      <circle cx="70" cy="340" r="16" fill="none" stroke="#000" stroke-width="2"/>
+      <line x1="70" y1="356" x2="70" y2="397" stroke="#000" stroke-width="2"/>
+      <line x1="45" y1="370" x2="95" y2="370" stroke="#000" stroke-width="2"/>
+      <line x1="70" y1="397" x2="50" y2="427" stroke="#000" stroke-width="2"/>
+      <line x1="70" y1="397" x2="90" y2="427" stroke="#000" stroke-width="2"/>
+      <text x="70" y="446" text-anchor="middle" font-size="13" font-weight="bold">Customer</text>
+
+      <!-- Generalization Arrow Customer -> Guest -->
+      <line x1="70" y1="315" x2="70" y2="235" stroke="#000" stroke-width="1.5"/>
+      <polygon points="70,228 64,240 76,240" fill="#fff" stroke="#000" stroke-width="1.5"/>
+
+      <!-- Admin Actor (Right) -->
+      <circle cx="690" cy="240" r="16" fill="none" stroke="#000" stroke-width="2"/>
+      <line x1="690" y1="256" x2="690" y2="297" stroke="#000" stroke-width="2"/>
+      <line x1="665" y1="270" x2="715" y2="270" stroke="#000" stroke-width="2"/>
+      <line x1="690" y1="297" x2="670" y2="327" stroke="#000" stroke-width="2"/>
+      <line x1="690" y1="297" x2="710" y2="327" stroke="#000" stroke-width="2"/>
+      <text x="690" y="346" text-anchor="middle" font-size="13" font-weight="bold">Administrator</text>
+
+      <!-- Use Cases -->
+      <g font-size="12" text-anchor="middle">
+        <ellipse cx="300" cy="80" rx="105" ry="20" fill="#fff" stroke="#000" stroke-width="1.4"/>
+        <text x="300" y="84">Browse &amp; Search Products</text>
+
+        <ellipse cx="300" cy="132" rx="105" ry="20" fill="#fff" stroke="#000" stroke-width="1.4"/>
+        <text x="300" y="136">Manage Shopping Cart</text>
+
+        <ellipse cx="300" cy="184" rx="105" ry="20" fill="#fff" stroke="#000" stroke-width="1.4"/>
+        <text x="300" y="188">Register / Login</text>
+
+        <ellipse cx="300" cy="248" rx="105" ry="20" fill="#fff" stroke="#000" stroke-width="1.4"/>
+        <text x="300" y="252">Apply Promo Code</text>
+
+        <ellipse cx="300" cy="304" rx="105" ry="20" fill="#fff" stroke="#000" stroke-width="1.4"/>
+        <text x="300" y="308">Checkout (Stripe / COD)</text>
+
+        <ellipse cx="300" cy="360" rx="105" ry="20" fill="#fff" stroke="#000" stroke-width="1.4"/>
+        <text x="300" y="364">View Order History</text>
+
+        <ellipse cx="300" cy="416" rx="105" ry="20" fill="#fff" stroke="#000" stroke-width="1.4"/>
+        <text x="300" y="420">Manage Profile &amp; Address</text>
+
+        <!-- Admin Use Cases -->
+        <ellipse cx="485" cy="145" rx="95" ry="20" fill="#fff" stroke="#000" stroke-width="1.4"/>
+        <text x="485" y="149">Manage Products &amp; Stock</text>
+
+        <ellipse cx="485" cy="205" rx="95" ry="20" fill="#fff" stroke="#000" stroke-width="1.4"/>
+        <text x="485" y="209">Manage Categories</text>
+
+        <ellipse cx="485" cy="265" rx="95" ry="20" fill="#fff" stroke="#000" stroke-width="1.4"/>
+        <text x="485" y="269">Update Order Status</text>
+
+        <ellipse cx="485" cy="325" rx="95" ry="20" fill="#fff" stroke="#000" stroke-width="1.4"/>
+        <text x="485" y="329">Manage Promo &amp; Stripe</text>
+
+        <ellipse cx="485" cy="385" rx="95" ry="20" fill="#fff" stroke="#000" stroke-width="1.4"/>
+        <text x="485" y="389">Manage Users &amp; Roles</text>
+
+        <ellipse cx="485" cy="445" rx="95" ry="20" fill="#fff" stroke="#000" stroke-width="1.4"/>
+        <text x="485" y="449">View Revenue Analytics</text>
+      </g>
+
+      <!-- Associations: Guest -->
+      <line x1="95" y1="140" x2="195" y2="82" stroke="#000" stroke-width="1.2"/>
+      <line x1="95" y1="145" x2="195" y2="132" stroke="#000" stroke-width="1.2"/>
+      <line x1="95" y1="152" x2="195" y2="184" stroke="#000" stroke-width="1.2"/>
+
+      <!-- Associations: Customer -->
+      <line x1="95" y1="355" x2="195" y2="250" stroke="#000" stroke-width="1.2"/>
+      <line x1="95" y1="362" x2="195" y2="304" stroke="#000" stroke-width="1.2"/>
+      <line x1="95" y1="370" x2="195" y2="360" stroke="#000" stroke-width="1.2"/>
+      <line x1="95" y1="380" x2="195" y2="416" stroke="#000" stroke-width="1.2"/>
+
+      <!-- Associations: Admin -->
+      <line x1="665" y1="255" x2="580" y2="145" stroke="#000" stroke-width="1.2"/>
+      <line x1="665" y1="262" x2="580" y2="205" stroke="#000" stroke-width="1.2"/>
+      <line x1="665" y1="270" x2="580" y2="265" stroke="#000" stroke-width="1.2"/>
+      <line x1="665" y1="278" x2="580" y2="325" stroke="#000" stroke-width="1.2"/>
+      <line x1="665" y1="286" x2="580" y2="385" stroke="#000" stroke-width="1.2"/>
+      <line x1="665" y1="294" x2="580" y2="445" stroke="#000" stroke-width="1.2"/>
+    </svg>
+    <div class="caption">Figure 4.1: UML Use Case Diagram for E-Commerce Platform E-Commerce System</div>
+  </div>
+</div>
+
+<div class="page-break">
+  <h3>Use Case Specifications Summary</h3>
+  <table>
+    <thead>
+      <tr><th>UC ID</th><th>Use Case</th><th>Actor(s)</th><th>Description</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>UC-01</td><td>Browse &amp; Search Products</td><td>Guest, Customer</td><td>Filter collectibles by category, keyword (live AJAX), and price sort.</td></tr>
+      <tr><td>UC-02</td><td>Manage Shopping Cart</td><td>Guest, Customer</td><td>Add, increment/decrement, or remove items via slide-out drawer or cart page.</td></tr>
+      <tr><td>UC-03</td><td>Register / Login</td><td>Guest, Customer, Admin</td><td>Authenticate with BCrypt credentials; merge guest cart into DB cart.</td></tr>
+      <tr><td>UC-04</td><td>Apply Promo Code</td><td>Customer</td><td>Validate promo code via <code>api/promo.php</code> and apply discount to order summary.</td></tr>
+      <tr><td>UC-05</td><td>Checkout (Stripe / COD)</td><td>Customer</td><td>Select/save address, choose Card (Stripe) or Cash, and create atomic order.</td></tr>
+      <tr><td>UC-06</td><td>View Order History</td><td>Customer</td><td>Inspect past orders, line items, payment status, and delivery status.</td></tr>
+      <tr><td>UC-07</td><td>Manage Products &amp; Categories</td><td>Administrator</td><td>Create, update price/stock, upload images, and delete catalog items.</td></tr>
+      <tr><td>UC-08</td><td>Manage Orders &amp; Promos</td><td>Administrator</td><td>Update order/payment statuses, manage promo codes, and set Stripe API keys.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ==================== SECTION 4.2: DATA DICTIONARY ==================== -->
+<div class="page-break">
+  <h2>4.2 Data Dictionary</h2>
+  <p>
+    The E-Commerce Platform database (<code>vaultmarket</code>) is implemented in MySQL using the <strong>InnoDB</strong> storage engine and <code>utf8mb4_unicode_ci</code> collation to ensure ACID transactions, foreign-key referential integrity, and full Unicode support. Below is the complete Data Dictionary for all eight tables defined in <code>database/vaultmarket.sql</code>.
+  </p>
+
+  <h3>Table 1: <code>users</code> (Stores registered customers and administrators)</h3>
+  <table>
+    <thead>
+      <tr><th>Field Name</th><th>Data Type</th><th>Constraints / Key</th><th>Default</th><th>Description</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>id</code></td><td>BIGINT UNSIGNED</td><td>PK, AUTO_INCREMENT, NOT NULL</td><td>â€”</td><td>Unique identifier for each user.</td></tr>
+      <tr><td><code>firstName</code></td><td>VARCHAR(100)</td><td>NOT NULL</td><td>â€”</td><td>User's first name.</td></tr>
+      <tr><td><code>lastName</code></td><td>VARCHAR(100)</td><td>NULL</td><td>NULL</td><td>User's last name (optional).</td></tr>
+      <tr><td><code>email</code></td><td>VARCHAR(255)</td><td>UNIQUE (<code>uq_users_email</code>), NOT NULL</td><td>â€”</td><td>Unique login email address.</td></tr>
+      <tr><td><code>password</code></td><td>VARCHAR(255)</td><td>NOT NULL</td><td>â€”</td><td>BCrypt-hashed password via <code>password_hash()</code>.</td></tr>
+      <tr><td><code>role</code></td><td>ENUM('user','admin')</td><td>INDEX (<code>idx_users_role</code>), NOT NULL</td><td>'user'</td><td>Role-based access control level.</td></tr>
+      <tr><td><code>addresses</code></td><td>JSON</td><td>NOT NULL</td><td>â€”</td><td>JSON array of saved shipping addresses.</td></tr>
+      <tr><td><code>createdAt</code></td><td>DATETIME</td><td>NOT NULL</td><td>CURRENT_TIMESTAMP</td><td>Account creation timestamp.</td></tr>
+      <tr><td><code>updatedAt</code></td><td>DATETIME</td><td>NOT NULL</td><td>ON UPDATE CURRENT_TIMESTAMP</td><td>Last profile modification timestamp.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Table 2: <code>categories</code> (Stores collectible product categories)</h3>
+  <table>
+    <thead>
+      <tr><th>Field Name</th><th>Data Type</th><th>Constraints / Key</th><th>Default</th><th>Description</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>id</code></td><td>BIGINT UNSIGNED</td><td>PK, AUTO_INCREMENT, NOT NULL</td><td>â€”</td><td>Unique category identifier.</td></tr>
+      <tr><td><code>name</code></td><td>VARCHAR(150)</td><td>UNIQUE (<code>uq_categories_name</code>), NOT NULL</td><td>â€”</td><td>Display name (e.g., Vintage Watches, Rare Coins).</td></tr>
+      <tr><td><code>thumbnail</code></td><td>TEXT</td><td>NULL</td><td>NULL</td><td>Relative path or URL to category image.</td></tr>
+      <tr><td><code>createdAt</code></td><td>DATETIME</td><td>NOT NULL</td><td>CURRENT_TIMESTAMP</td><td>Creation timestamp.</td></tr>
+      <tr><td><code>updatedAt</code></td><td>DATETIME</td><td>NOT NULL</td><td>ON UPDATE CURRENT_TIMESTAMP</td><td>Last update timestamp.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="page-break">
+  <h3>Table 3: <code>products</code> (Stores collectible catalog listings and inventory)</h3>
+  <table>
+    <thead>
+      <tr><th>Field Name</th><th>Data Type</th><th>Constraints / Key</th><th>Default</th><th>Description</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>id</code></td><td>BIGINT UNSIGNED</td><td>PK, AUTO_INCREMENT, NOT NULL</td><td>â€”</td><td>Unique product identifier.</td></tr>
+      <tr><td><code>title</code></td><td>VARCHAR(255)</td><td>UNIQUE (<code>uq_products_title</code>), INDEX, NOT NULL</td><td>â€”</td><td>Collectible listing title.</td></tr>
+      <tr><td><code>description</code></td><td>TEXT</td><td>NOT NULL</td><td>â€”</td><td>Detailed condition and provenance description.</td></tr>
+      <tr><td><code>category_id</code></td><td>BIGINT UNSIGNED</td><td>FK &rarr; <code>categories(id)</code>, INDEX, NULL</td><td>NULL</td><td>Category reference (SET NULL on delete).</td></tr>
+      <tr><td><code>price</code></td><td>DECIMAL(12,2)</td><td>NOT NULL</td><td>â€”</td><td>Unit selling price in INR (â‚¹).</td></tr>
+      <tr><td><code>thumbnail</code></td><td>TEXT</td><td>NOT NULL</td><td>â€”</td><td>Primary product image path or URL.</td></tr>
+      <tr><td><code>stock</code></td><td>INT</td><td>NOT NULL</td><td>10</td><td>Available inventory quantity.</td></tr>
+      <tr><td><code>rating</code></td><td>DECIMAL(3,2)</td><td>NOT NULL</td><td>4.50</td><td>Product quality/collector rating (out of 5.00).</td></tr>
+      <tr><td><code>images</code></td><td>JSON</td><td>NOT NULL</td><td>â€”</td><td>JSON array of product gallery image paths.</td></tr>
+      <tr><td><code>createdAt</code></td><td>DATETIME</td><td>NOT NULL</td><td>CURRENT_TIMESTAMP</td><td>Listing creation timestamp.</td></tr>
+      <tr><td><code>updatedAt</code></td><td>DATETIME</td><td>NOT NULL</td><td>ON UPDATE CURRENT_TIMESTAMP</td><td>Last update timestamp.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Table 4: <code>cart_items</code> (Persistent shopping cart items for logged-in users)</h3>
+  <table>
+    <thead>
+      <tr><th>Field Name</th><th>Data Type</th><th>Constraints / Key</th><th>Default</th><th>Description</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>id</code></td><td>BIGINT UNSIGNED</td><td>PK, AUTO_INCREMENT, NOT NULL</td><td>â€”</td><td>Unique cart row identifier.</td></tr>
+      <tr><td><code>quantity</code></td><td>INT</td><td>NOT NULL</td><td>1</td><td>Requested item quantity (capped by stock).</td></tr>
+      <tr><td><code>product_id</code></td><td>BIGINT UNSIGNED</td><td>FK &rarr; <code>products(id)</code>, INDEX, NOT NULL</td><td>â€”</td><td>Product reference (CASCADE on delete).</td></tr>
+      <tr><td><code>user_id</code></td><td>BIGINT UNSIGNED</td><td>FK &rarr; <code>users(id)</code>, INDEX, NOT NULL</td><td>â€”</td><td>Owner user reference (CASCADE on delete).</td></tr>
+      <tr><td><code>createdAt</code></td><td>DATETIME</td><td>NOT NULL</td><td>CURRENT_TIMESTAMP</td><td>Added-to-cart timestamp.</td></tr>
+      <tr><td><code>updatedAt</code></td><td>DATETIME</td><td>NOT NULL</td><td>ON UPDATE CURRENT_TIMESTAMP</td><td>Quantity update timestamp.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="page-break">
+  <h3>Table 5: <code>orders</code> (Customer order headers, totals, payment &amp; delivery state)</h3>
+  <table>
+    <thead>
+      <tr><th>Field Name</th><th>Data Type</th><th>Constraints / Key</th><th>Default</th><th>Description</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>id</code></td><td>BIGINT UNSIGNED</td><td>PK, AUTO_INCREMENT, NOT NULL</td><td>â€”</td><td>Unique order number.</td></tr>
+      <tr><td><code>totalAmount</code></td><td>DECIMAL(12,2)</td><td>NOT NULL</td><td>â€”</td><td>Final payable total after promo discount.</td></tr>
+      <tr><td><code>discount</code></td><td>DECIMAL(12,2)</td><td>NOT NULL</td><td>0.00</td><td>Total discount deducted by promo code.</td></tr>
+      <tr><td><code>promoCode</code></td><td>VARCHAR(100)</td><td>NULL</td><td>NULL</td><td>Applied promo code string (if any).</td></tr>
+      <tr><td><code>totalItems</code></td><td>INT</td><td>NOT NULL</td><td>â€”</td><td>Total unit count across all line items.</td></tr>
+      <tr><td><code>user_id</code></td><td>BIGINT UNSIGNED</td><td>FK &rarr; <code>users(id)</code>, INDEX, NOT NULL</td><td>â€”</td><td>Purchasing customer ID (RESTRICT delete).</td></tr>
+      <tr><td><code>selectedAddress</code></td><td>JSON</td><td>NOT NULL</td><td>â€”</td><td>Snapshot of chosen delivery address JSON.</td></tr>
+      <tr><td><code>orderStatus</code></td><td>ENUM('pending','confirmed','dispatched','delivered','cancelled')</td><td>INDEX, NOT NULL</td><td>'pending'</td><td>Current fulfillment lifecycle stage.</td></tr>
+      <tr><td><code>paymentMethod</code></td><td>ENUM('cash','card')</td><td>NOT NULL</td><td>'card'</td><td>Payment mode: Stripe Card or COD.</td></tr>
+      <tr><td><code>paymentStatus</code></td><td>ENUM('pending','received','cancelled')</td><td>NOT NULL</td><td>'pending'</td><td>Payment settlement state.</td></tr>
+      <tr><td><code>createdAt</code></td><td>DATETIME</td><td>NOT NULL</td><td>CURRENT_TIMESTAMP</td><td>Order placement timestamp.</td></tr>
+      <tr><td><code>updatedAt</code></td><td>DATETIME</td><td>NOT NULL</td><td>ON UPDATE CURRENT_TIMESTAMP</td><td>Last status update timestamp.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Table 6: <code>order_items</code> (Immutable line-item snapshots per order)</h3>
+  <table>
+    <thead>
+      <tr><th>Field Name</th><th>Data Type</th><th>Constraints / Key</th><th>Default</th><th>Description</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>id</code></td><td>BIGINT UNSIGNED</td><td>PK, AUTO_INCREMENT, NOT NULL</td><td>â€”</td><td>Unique order item identifier.</td></tr>
+      <tr><td><code>order_id</code></td><td>BIGINT UNSIGNED</td><td>FK &rarr; <code>orders(id)</code>, INDEX, NOT NULL</td><td>â€”</td><td>Parent order reference (CASCADE delete).</td></tr>
+      <tr><td><code>product_id</code></td><td>BIGINT UNSIGNED</td><td>FK &rarr; <code>products(id)</code>, INDEX, NULL</td><td>NULL</td><td>Product reference (SET NULL on delete).</td></tr>
+      <tr><td><code>quantity</code></td><td>INT</td><td>NOT NULL</td><td>â€”</td><td>Quantity purchased.</td></tr>
+      <tr><td><code>title</code></td><td>VARCHAR(255)</td><td>NOT NULL</td><td>â€”</td><td>Snapshot of product title at purchase.</td></tr>
+      <tr><td><code>description</code></td><td>TEXT</td><td>NULL</td><td>NULL</td><td>Snapshot of product description.</td></tr>
+      <tr><td><code>thumbnail</code></td><td>TEXT</td><td>NULL</td><td>NULL</td><td>Snapshot of product thumbnail path.</td></tr>
+      <tr><td><code>price</code></td><td>DECIMAL(12,2)</td><td>NOT NULL</td><td>â€”</td><td>Unit price at time of checkout.</td></tr>
+      <tr><td><code>product_snapshot</code></td><td>JSON</td><td>NULL</td><td>NULL</td><td>Full JSON snapshot of product record.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="page-break">
+  <h3>Table 7: <code>promo_codes</code> (Promotional discount rules)</h3>
+  <table>
+    <thead>
+      <tr><th>Field Name</th><th>Data Type</th><th>Constraints / Key</th><th>Default</th><th>Description</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>id</code></td><td>BIGINT UNSIGNED</td><td>PK, AUTO_INCREMENT, NOT NULL</td><td>â€”</td><td>Unique promo code identifier.</td></tr>
+      <tr><td><code>promocode</code></td><td>VARCHAR(100)</td><td>UNIQUE (<code>uq_promo_codes_code</code>), NOT NULL</td><td>â€”</td><td>Uppercase promo code (e.g., <code>VAULT10</code>).</td></tr>
+      <tr><td><code>discount_type</code></td><td>ENUM('percent','fixed')</td><td>NOT NULL</td><td>'percent'</td><td>Percentage or flat INR discount.</td></tr>
+      <tr><td><code>discount_value</code></td><td>DECIMAL(10,2)</td><td>NOT NULL</td><td>10.00</td><td>Discount magnitude (% or â‚¹).</td></tr>
+      <tr><td><code>is_active</code></td><td>TINYINT(1)</td><td>NOT NULL</td><td>1</td><td>1 = Active, 0 = Disabled by admin.</td></tr>
+      <tr><td><code>createdAt</code></td><td>DATETIME</td><td>NOT NULL</td><td>CURRENT_TIMESTAMP</td><td>Creation timestamp.</td></tr>
+      <tr><td><code>updatedAt</code></td><td>DATETIME</td><td>NOT NULL</td><td>ON UPDATE CURRENT_TIMESTAMP</td><td>Last modification timestamp.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Table 8: <code>site_settings</code> (Key-value store for site &amp; Stripe gateway configuration)</h3>
+  <table>
+    <thead>
+      <tr><th>Field Name</th><th>Data Type</th><th>Constraints / Key</th><th>Default</th><th>Description</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>setting_key</code></td><td>VARCHAR(100)</td><td>PK, NOT NULL</td><td>â€”</td><td>Configuration key (e.g., <code>stripe_secret_key</code>).</td></tr>
+      <tr><td><code>setting_value</code></td><td>TEXT</td><td>NULL</td><td>NULL</td><td>Configuration value.</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Entity-Relationship Summary</h3>
+  <ul>
+    <li><strong><code>categories</code> (1) &rarr; (N) <code>products</code>:</strong> Each category groups multiple collectible items; deleting a category sets <code>category_id</code> to <code>NULL</code>.</li>
+    <li><strong><code>users</code> (1) &rarr; (N) <code>cart_items</code> &larr; (1) <code>products</code>:</strong> Resolves the many-to-many relationship between customers and products in their active cart.</li>
+    <li><strong><code>users</code> (1) &rarr; (N) <code>orders</code> (1) &rarr; (N) <code>order_items</code>:</strong> Each customer can place multiple orders, and each order contains one or more immutable line-item snapshots.</li>
+  </ul>
+</div>
+
+<div class="page-break">
+  <h3>System Architecture &amp; ER Diagrams</h3>
+  <div class="diagram-box">
+    <svg viewBox="0 0 720 210" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family:'Times New Roman',serif;">
+      <rect x="20" y="55" width="150" height="90" rx="8" fill="#eff6ff" stroke="#1e3a8a" stroke-width="2"/>
+      <text x="95" y="92" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a">Client Browser</text>
+      <text x="95" y="114" text-anchor="middle" font-size="11">HTML5 / CSS3 / JS</text>
+      <text x="95" y="130" text-anchor="middle" font-size="11">Dark/Light &amp; AJAX</text>
+
+      <rect x="275" y="40" width="170" height="120" rx="8" fill="#f3f6fb" stroke="#1e3a8a" stroke-width="2"/>
+      <text x="360" y="72" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e3a8a">PHP 8 Backend</text>
+      <text x="360" y="94" text-anchor="middle" font-size="11">Auth &amp; Session Guard</text>
+      <text x="360" y="112" text-anchor="middle" font-size="11">Cart &amp; Promo Engine</text>
+      <text x="360" y="130" text-anchor="middle" font-size="11">Admin CRUD &amp; PDO</text>
+
+      <rect x="545" y="25" width="155" height="70" rx="8" fill="#ecfdf5" stroke="#0e7560" stroke-width="2"/>
+      <text x="622" y="54" text-anchor="middle" font-size="13" font-weight="bold" fill="#0e7560">MySQL (InnoDB)</text>
+      <text x="622" y="74" text-anchor="middle" font-size="11">8 Normalized Tables</text>
+
+      <rect x="545" y="120" width="155" height="65" rx="8" fill="#fefce8" stroke="#a16207" stroke-width="2"/>
+      <text x="622" y="148" text-anchor="middle" font-size="13" font-weight="bold" fill="#a16207">Stripe REST API</text>
+      <text x="622" y="168" text-anchor="middle" font-size="11">Card Checkout</text>
+
+      <line x1="170" y1="100" x2="275" y2="100" stroke="#000" stroke-width="1.8"/>
+      <polygon points="275,100 265,95 265,105" fill="#000"/>
+      <line x1="445" y1="78" x2="545" y2="60" stroke="#000" stroke-width="1.8"/>
+      <polygon points="545,60 535,56 537,66" fill="#000"/>
+      <line x1="445" y1="125" x2="545" y2="152" stroke="#000" stroke-width="1.8"/>
+      <polygon points="545,152 537,145 534,155" fill="#000"/>
+    </svg>
+    <div class="caption">Figure 4.2: Three-Tier System Architecture Diagram</div>
+  </div>
+
+  <div class="diagram-box">
+    <svg viewBox="0 0 720 260" width="100%" xmlns="http://www.w3.org/2000/svg" style="font-family:'Times New Roman',serif;">
+      <rect x="25" y="25" width="135" height="60" rx="6" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.8"/>
+      <text x="92" y="50" text-anchor="middle" font-size="12" font-weight="bold">users</text>
+      <text x="92" y="68" text-anchor="middle" font-size="10">PK: id, email, role</text>
+
+      <rect x="25" y="155" width="135" height="60" rx="6" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.8"/>
+      <text x="92" y="180" text-anchor="middle" font-size="12" font-weight="bold">orders</text>
+      <text x="92" y="198" text-anchor="middle" font-size="10">PK: id, FK: user_id</text>
+
+      <rect x="265" y="155" width="150" height="60" rx="6" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.8"/>
+      <text x="340" y="180" text-anchor="middle" font-size="12" font-weight="bold">order_items</text>
+      <text x="340" y="198" text-anchor="middle" font-size="10">PK: id, FK: order_id, product_id</text>
+
+      <rect x="265" y="25" width="150" height="60" rx="6" fill="#eff6ff" stroke="#1e3a8a" stroke-width="1.8"/>
+      <text x="340" y="50" text-anchor="middle" font-size="12" font-weight="bold">cart_items</text>
+      <text x="340" y="68" text-anchor="middle" font-size="10">PK: id, FK: user_id, product_id</text>
+
+      <rect x="520" y="25" width="160" height="60" rx="6" fill="#ecfdf5" stroke="#0e7560" stroke-width="1.8"/>
+      <text x="600" y="50" text-anchor="middle" font-size="12" font-weight="bold">products</text>
+      <text x="600" y="68" text-anchor="middle" font-size="10">PK: id, FK: category_id, stock</text>
+
+      <rect x="520" y="155" width="160" height="60" rx="6" fill="#ecfdf5" stroke="#0e7560" stroke-width="1.8"/>
+      <text x="600" y="180" text-anchor="middle" font-size="12" font-weight="bold">categories</text>
+      <text x="600" y="198" text-anchor="middle" font-size="10">PK: id, name</text>
+
+      <!-- Relationships -->
+      <line x1="92" y1="85" x2="92" y2="155" stroke="#000" stroke-width="1.5"/>
+      <text x="106" y="122" font-size="11">1 : N</text>
+      <line x1="160" y1="55" x2="265" y2="55" stroke="#000" stroke-width="1.5"/>
+      <text x="212" y="48" text-anchor="middle" font-size="11">1 : N</text>
+      <line x1="415" y1="55" x2="520" y2="55" stroke="#000" stroke-width="1.5"/>
+      <text x="467" y="48" text-anchor="middle" font-size="11">N : 1</text>
+      <line x1="160" y1="185" x2="265" y2="185" stroke="#000" stroke-width="1.5"/>
+      <text x="212" y="178" text-anchor="middle" font-size="11">1 : N</text>
+      <line x1="600" y1="85" x2="600" y2="155" stroke="#000" stroke-width="1.5"/>
+      <text x="615" y="122" font-size="11">N : 1</text>
+      <line x1="415" y1="172" x2="520" y2="75" stroke="#000" stroke-width="1.2" stroke-dasharray="4,3"/>
+    </svg>
+    <div class="caption">Figure 4.3: Entity-Relationship (ER) Diagram</div>
+  </div>
+</div>
+
+<!-- ==================== CHAPTER 5: PROPOSED ENHANCEMENTS ==================== -->
+<div class="page-break">
+  <h1>5. Proposed Enhancements</h1>
+  <p>
+    While E-Commerce Platform delivers a complete, production-structured e-commerce workflow in Core PHP and MySQL, several enhancements can be incorporated in future iterations to expand scale, automation, and collector engagement:
+  </p>
+  <ol>
+    <li>
+      <strong>Automated Transactional Email Notifications:</strong> Integrate PHPMailer or an SMTP relay service to automatically send order confirmation receipts, dispatch tracking updates, and password-reset links directly to customer inboxes.
+    </li>
+    <li>
+      <strong>Stripe Webhook Verification:</strong> Add a dedicated <code>api/stripe-webhook.php</code> endpoint verifying the <code>Stripe-Signature</code> header so asynchronous payment events (such as delayed bank authorizations or refunds) update <code>orders.paymentStatus</code> reliably even if the customer closes the browser before redirect.
+    </li>
+    <li>
+      <strong>Customer Wishlist &amp; Verified Product Reviews:</strong> Allow authenticated buyers to bookmark rare collectibles to a wishlist and publish star ratings/reviews after an order reaches <code>delivered</code> status.
+    </li>
+    <li>
+      <strong>Printable PDF Invoices:</strong> Add a clean A4 printable invoice view linked from <code>orders.php</code> so collectors can download formal purchase records for insurance and provenance purposes.
+    </li>
+    <li>
+      <strong>Multi-Image Product Gallery &amp; Zoom Lightbox:</strong> Expand <code>product.php</code> to render all images stored in the <code>products.images</code> JSON array with thumbnail switching and high-resolution zoom for inspecting coin mint marks or watch dials.
+    </li>
+    <li>
+      <strong>Promo Code Usage Caps &amp; Expiry Dates:</strong> Extend <code>promo_codes</code> with <code>expires_at</code>, <code>min_order_amount</code>, and <code>usage_limit</code> columns for time-boxed seasonal campaigns.
+    </li>
+  </ol>
+</div>
+
+<!-- ==================== CHAPTER 6: CONCLUSION ==================== -->
+<div class="page-break">
+  <h1>6. Conclusion</h1>
+  <p>
+    <strong>E-Commerce Platform</strong> successfully demonstrates how a complete, secure, and modern e-commerce web application can be engineered using <strong>Core PHP 8</strong>, <strong>MySQL (PDO)</strong>, <strong>HTML5</strong>, <strong>CSS3</strong>, and <strong>Vanilla JavaScript</strong> without relying on heavy third-party frameworks. By combining the clean business logic of a structured catalog, persistent cart, promo code engine, dual Stripe/COD payment workflow, and role-protected Admin panel with a specialized collectibles domain, the system eliminates the manual errors and security risks of informal selling channels.
+  </p>
+  <p>
+    Throughout the architecture, strict attention has been paid to data integrity and web securityâ€”enforcing prepared SQL statements, BCrypt password hashing, CSRF token validation, XSS output escaping, and atomic database transactions for stock deduction. Designed for effortless deployment on XAMPP, Laragon, or any Apache/PHP/MySQL environment with Navicat or phpMyAdmin, E-Commerce Platform provides a solid, maintainable foundation ready for both academic evaluation and real-world specialty retail.
+  </p>
+</div>
+
+<!-- ==================== CHAPTER 7: BIBLIOGRAPHY ==================== -->
+<div class="page-break">
+  <h1>7. Bibliography</h1>
+  <ol>
+    <li>PHP Group, <em>PHP 8.2 Official Documentation â€” PDO, Password Hashing, Sessions &amp; cURL</em>. Available at: https://www.php.net/manual/en/</li>
+    <li>Oracle Corporation, <em>MySQL 8.0 Reference Manual â€” InnoDB Storage Engine, Foreign Keys &amp; JSON Data Type</em>. Available at: https://dev.mysql.com/doc/</li>
+    <li>Stripe Inc., <em>Stripe Checkout REST API Documentation</em>. Available at: https://stripe.com/docs/api/checkout/sessions</li>
+    <li>OWASP Foundation, <em>OWASP Top Ten Web Application Security Risks (SQL Injection, XSS, CSRF)</em>. Available at: https://owasp.org/www-project-top-ten/</li>
+    <li>Mozilla Developer Network (MDN), <em>HTML5, CSS3 Grid/Custom Properties &amp; Fetch API Web Docs</em>. Available at: https://developer.mozilla.org/</li>
+    <li>Apache Friends, <em>XAMPP Apache + MariaDB + PHP Distribution Guide</em>. Available at: https://www.apachefriends.org/</li>
+    <li>PremiumSoft CyberTech, <em>Navicat for MySQL Database Administration Guide</em>. Available at: https://www.navicat.com/</li>
+  </ol>
+</div>
+
+</body>
+</html>

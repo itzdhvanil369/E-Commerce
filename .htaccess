@@ -1,0 +1,29 @@
+Options -Indexes
+DirectoryIndex index.php
+
+# Protect SQL dumps, internal scripts, logs, and backup artifacts from HTTP access
+<FilesMatch "\.(sql|py|log|bak|sh)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule (^|/)scratch(/|$) - [F,L,NC]
+    RewriteRule (^|/)\.git - [F,L,NC]
+</IfModule>
+
+# Browser caching for versioned static assets (header/footer append ?v=mtime)
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+    <FilesMatch "\.(css|js|svg|png|jpg|jpeg|webp|gif)$">
+        Header set Cache-Control "public, max-age=604800"
+    </FilesMatch>
+</IfModule>

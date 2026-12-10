@@ -1,0 +1,27 @@
+# Environments & Local Overrides
+.env
+.env.*
+config/*.local.php
+
+# Internal Scratch Scripts, Backups & Logs
+scratch/
+backups/
+*backup*.sql
+*.sql.gz
+*.bak
+*.tmp
+*.log
+error_log
+
+# Uploaded User Media (keep folder security stubs)
+uploads/*
+!uploads/.htaccess
+!uploads/index.html
+
+# OS & Editor Artifacts
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.swp
